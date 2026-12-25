@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sashawhere111-code.github.io/sait-bystro/sitemap.xml

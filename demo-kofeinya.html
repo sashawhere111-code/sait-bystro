@@ -1,0 +1,191 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Демо: кофейня «Тёплый угол»</title>
+<meta name="claude:search" content="Демонстрационный сайт выдуманной уютной кофейни: меню с ценами, галерея, преимущества, отзывы и контакты. Тёплая кофейная палитра. Пример работы для портфолио.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet"><style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F5F0E8;--alt:#DCC8AD;--card:#fffaf3;--ink:#30231E;--acc:#6B4532}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#30231E;--alt:#403029;--card:#4a372e;--ink:#F5F0E8;--acc:#DCC8AD}}
+:root[data-theme=dark]{--bg:#30231E;--alt:#403029;--card:#4a372e;--ink:#F5F0E8;--acc:#DCC8AD}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2rem,9vw,3.4rem)}h2{font-size:clamp(1.35rem,5.5vw,2rem);margin-bottom:16px;text-wrap:balance}h3{font-size:1.15rem;margin:26px 0 12px}h4{font-size:15px}
+section{padding:60px max(20px,calc(50% - 470px)) 0}
+.hero{min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-bottom:60px;color:#F5F0E8;background:linear-gradient(#30231ecc,#30231e99),url(https://images.unsplash.com/photo-1521917441209-e886f0404a7b?w=1400&h=1000&fit=crop&q=70&auto=format) center/cover,#6B4532}
+.hero p{margin:14px 0;max-width:32ch}
+.btn{display:inline-block;border:1px solid #F5F0E8;border-radius:40px;padding:12px 22px;margin:8px 8px 0 0;background:#F5F0E8;color:#30231E;text-decoration:none;font:500 15px Inter,sans-serif;cursor:pointer}
+.ghost{background:transparent;color:#F5F0E8}.dark{background:#6B4532;color:#fff;border-color:#6B4532}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 10px 28px #30231e14}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:14px;margin-bottom:10px;background:var(--alt)}.card b{color:var(--acc)}
+.more{display:none}.all .more{display:block}
+.gal{columns:2 200px;column-gap:12px}
+figure{break-inside:avoid;margin-bottom:12px;border-radius:18px;overflow:hidden;position:relative;background:var(--alt);color:#fff;text-shadow:0 1px 4px #000}
+figure img{display:block;width:100%}figcaption{position:absolute;left:12px;bottom:8px;font-size:13px}
+span{font-size:30px}
+.map{height:200px;border-radius:22px;display:grid;place-items:center;font-size:42px;margin-top:16px;background:repeating-linear-gradient(35deg,transparent 0 44px,#fff8 44px 52px),repeating-linear-gradient(-55deg,#85866A55 0 70px,#fff8 70px 76px),#DCC8AD}
+footer{margin-top:60px;padding:40px 20px;text-align:center;background:#30231E;color:#F5F0E8}
+footer a{color:#DCC8AD;margin:0 8px}
+.fade{opacity:0;transform:translateY(24px);transition:.7s}.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}}
+
+section{padding-top:48px;padding-bottom:48px;text-align:center}
+section:nth-of-type(odd):not(.hero){background:color-mix(in srgb,var(--alt) 45%,var(--bg))}
+.hero{text-align:left;border-radius:0 0 32px 32px}
+h2::after{content:"";display:block;width:48px;height:2px;margin:10px auto 0;background:#85866A}
+#menu h3{display:table;margin:28px auto 16px;padding:5px 20px;border-radius:30px;background:#85866A;color:#fff;font-size:1rem}
+.card,figure,.map{border-radius:22px}
+.card{border:1px solid color-mix(in srgb,var(--acc) 16%,transparent)}
+#menu .card{padding:10px 10px 18px}#menu .card img{border-radius:15px}
+#menu .card b{display:inline-block;margin-top:8px;padding:3px 14px;border-radius:20px;background:var(--alt);color:var(--ink)}
+blockquote p{font:italic 16px/1.6 'Playfair Display',Georgia,serif;margin-bottom:10px}
+.btn{margin-top:18px}
+footer{margin-top:0;border-radius:32px 32px 0 0}
+
+html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+nav b{font-family:'Playfair Display',Georgia,serif;font-size:16px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-size:13px;margin-left:12px}
+.hero{min-height:440px}
+#menu .grid{gap:10px}
+#menu .card{display:grid;grid-template-columns:76px 1fr;column-gap:14px;align-content:center;text-align:left;padding:10px;border-radius:18px;box-shadow:none}
+#menu .card.more{display:none}#menu.all .card.more{display:grid}
+#menu .card img{grid-row:span 3;width:76px;height:76px;margin:0;border-radius:12px}
+#menu .card p{font-size:12.5px;line-height:1.4;opacity:.75}
+#menu .card b{justify-self:start;margin-top:4px;padding:0;background:none;color:var(--acc)}
+.gal{columns:3 100px;column-gap:8px;max-width:720px;margin:auto}
+figure{margin-bottom:8px;border-radius:14px}figcaption{display:none}
+
+.hero{text-align:center;align-items:center;min-height:78vh}
+.tabs{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);font:500 14px Inter,sans-serif;padding:10px 12px;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+#menu h3,#all{display:none!important}
+#menu .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;align-items:start}
+#menu .grid[hidden]{display:none}
+#menu .card,#menu .card.more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 8px 14px;cursor:pointer;background:var(--card)}
+#menu .card img{width:100%;height:auto;aspect-ratio:1;margin-bottom:8px}
+#menu .card h4{line-height:1.3}
+#menu .card b{align-self:center;margin-top:4px}
+#menu .card p{display:none;margin-top:6px}
+#menu .card.open p{display:block}
+
+.ic{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(145deg,#85866A,#6B4532);box-shadow:0 8px 18px #30231e40}
+.ic svg{width:32px;height:32px;fill:none;stroke:#F5F0E8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rev summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;padding:16px 18px;border-radius:22px;background:var(--card);font:700 1.15rem/1.3 'Playfair Display',Georgia,serif}
+.rev summary::-webkit-details-marker{display:none}
+.rev summary::after{content:"+";flex:none;font:400 24px Inter,sans-serif;color:var(--acc)}
+.rev[open] summary::after{content:"−"}
+.rev[open] summary{margin-bottom:14px}
+
+section#menu{background:radial-gradient(circle at 90% 0,#6B453299,transparent 45%),#30231E;color:#F5F0E8;border-radius:32px}
+#menu .tabs{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:4px;border-radius:40px;background:#ffffff14;margin-bottom:22px}
+#menu .tabs button{border:0;border-radius:30px;color:#DCC8AD;padding:8px 14px;white-space:nowrap;transition:.25s}
+#menu .tabs button[aria-pressed=true]{background:#F5F0E8;color:#30231E}
+#menu .grid{gap:22px 12px;max-width:760px;margin:auto}
+#menu .card,#menu .card.more{position:relative;align-items:flex-start;text-align:left;padding:0;border:0;background:none;border-radius:0}
+#menu .card img{aspect-ratio:4/5;border-radius:20px;margin-bottom:10px;transition:transform .35s}
+#menu .card:hover img{transform:translateY(-4px)}
+#menu .card h4{font:700 16px/1.25 'Playfair Display',Georgia,serif;color:#F5F0E8}
+#menu .card b{position:absolute;top:10px;left:10px;margin:0;padding:4px 11px;border-radius:20px;background:#F5F0E8e6;color:#30231E;font-size:13px}
+#menu .card p{color:#DCC8AD;opacity:1}
+#menu .card::after{content:"Подробнее";font-size:12px;color:#b9ba9c;margin-top:4px}
+#menu .card.open::after{content:"Свернуть"}
+
+#menu .grid{animation:in .4s ease}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+#menu .card::after{content:"Состав"}
+.hit{display:block;width:100%;max-width:760px;margin:0 auto 20px;padding:0;border:0;border-radius:22px;overflow:hidden;background:#F5F0E8;color:#30231E;text-align:left;cursor:pointer;font:inherit}
+.hit img{display:block;width:100%;height:190px;object-fit:cover}
+.hit span{display:block;padding:12px 16px;font:700 18px/1.35 'Playfair Display',Georgia,serif}
+.hit small{display:block;font:500 12px Inter,sans-serif;color:#6B4532}
+.sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;max-height:88%;overflow:auto;border:0;border-radius:28px 28px 0 0;padding:14px 18px calc(22px + env(safe-area-inset-bottom,0px));background:#F5F0E8;color:#30231E}
+.sheet[open]{animation:in .3s ease}.sheet::backdrop{background:#30231eb3}
+.sheet img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.sheet h3{margin:14px 0 6px;font-size:1.3rem}
+.sheet strong{display:block;margin-top:10px;font-size:18px;color:#6B4532}
+.sheet button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:30px;background:#6B4532;color:#fff;font:500 15px Inter,sans-serif}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:auto;text-align:left}
+.bento .card{padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.bento h4{font:700 15px/1.3 'Playfair Display',Georgia,serif}
+.bento .card:first-child{grid-column:1/-1;min-height:220px;justify-content:flex-end;color:#F5F0E8;background:linear-gradient(transparent 20%,#30231ee6),url(https://images.unsplash.com/photo-1579265898841-79c7890d69cf?w=900&h=600&fit=crop&q=70&auto=format) center/cover}
+.bento .card:first-child h4{font-size:20px}
+.bento .card:nth-child(3){background:#DCC8AD;color:#30231E}
+.bento .card:nth-child(4){grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;background:#85866A;color:#fff}
+.bento .ic{width:32px;height:32px;margin:0;background:none;box-shadow:none;flex:none}
+.bento .ic svg{width:30px;height:30px;stroke:currentColor;stroke-width:1.4}
+
+.news{text-align:left}.news h2{text-align:left}.news h2::after{margin-left:0}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.tile{flex:0 0 68%;max-width:250px;scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--card)}
+.tile img{display:block;width:100%;height:190px;object-fit:cover}
+.tile p{padding:12px 14px;font-weight:500}
+.tile em{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:20px;background:#6B4532;color:#fff;font:500 11px Inter,sans-serif}
+.promo{margin-top:16px;padding:22px;border-radius:22px;background:#85866A;color:#fff}
+.promo h3{margin:0 0 8px}.promo a{color:#fff;font-weight:500}
+
+@media(min-width:900px){
+footer{font-size:19px;padding:64px 20px}
+footer h3{font-size:2.2rem;margin-top:0}
+footer small{font-size:16px}
+nav{padding:16px 32px}nav b{font-size:24px}nav a{font-size:18px;margin-left:24px}
+}
+
+#contacts{padding:clamp(2rem,6vw,5rem) 1rem;font-size:clamp(.95rem,.8rem + .5vw,1.35rem);overflow-wrap:anywhere}
+#contacts h2{font-size:clamp(1.5rem,.8rem + 3.2vw,3.25rem);margin-bottom:clamp(.75rem,2vw,1.75rem);overflow-wrap:normal}
+#contacts .map{width:100%;height:clamp(180px,30vw,420px);margin:clamp(.75rem,2vw,1.75rem) auto 0;font-size:clamp(2.25rem,5vw,4.5rem)}
+#contacts .btn{min-height:44px;margin-top:clamp(.75rem,2vw,1.75rem);padding:clamp(.7rem,1.2vw,1.1rem) clamp(1.25rem,3vw,2.5rem);font-size:clamp(.95rem,.8rem + .4vw,1.25rem)}
+@media(min-width:900px){#contacts .map{width:70%}}
+
+/* ---------- ПК: шире и крупнее (мобильные не трогаем) ---------- */
+@media(min-width:1000px){
+  section{padding-left:max(24px,calc(50% - 640px));padding-right:max(24px,calc(50% - 640px))}
+  h2{font-size:clamp(2rem,2.6vw,2.9rem)}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+  .gal{max-width:1180px;columns:4 220px;column-gap:16px}
+  #menu .grid{max-width:1100px;gap:30px 20px}
+  #menu .card img{aspect-ratio:4/3.4}
+  .bento{max-width:1100px;gap:16px}
+  .hit{max-width:1100px}
+  .hit img{height:340px}
+  .strip{gap:18px}
+  .tile{flex:0 0 32%;max-width:420px}
+  .tile img{height:300px}
+  .promo{padding:40px;border-radius:28px}
+}
+@media(min-width:1500px){
+  section{padding-left:max(24px,calc(50% - 700px));padding-right:max(24px,calc(50% - 700px))}
+}
+</style></head><body>
+<nav><b>Тёплый угол</b><div><a href="#menu">Меню</a><a href="#contacts">Контакты</a></div></nav><section class="hero"><small>Твоя маленькая пауза в большом городе</small><h1>Тёплый угол</h1><p><i>Кофе, который согревает. Место, которое становится своим.</i></p><div><a class="btn" href="#menu">Посмотреть меню</a><a class="btn ghost" href="#contacts">Найти нас</a></div></section>
+<section class="fade"><h2>Больше, чем просто кофе</h2><p>Мы создали пространство, где можно замедлиться, выдохнуть и насладиться моментом. Здесь всегда пахнет свежим кофе, выпечкой и чем-то по-настоящему хорошим. Заходи один, с друзьями или просто по пути — мы будем рады.</p></section>
+<section class="news"><h2>Новинки и сезонное</h2><div class="strip"><article class="tile"><img src="https://images.unsplash.com/photo-1650097364104-eef0e54af0da?w=600&h=450&fit=crop&q=70&auto=format" alt="Раф ванильный" loading="lazy"><p><em>Хит</em><br>Раф ванильный, 290 ₽</p></article><article class="tile"><img src="https://images.unsplash.com/photo-1749280447307-31a68eb38673?w=600&h=450&fit=crop&q=70&auto=format" alt="Матча латте" loading="lazy"><p><em>Новинка</em><br>Матча латте, 280 ₽</p></article><article class="tile"><img src="https://images.unsplash.com/photo-1498604636225-6b87a314baa0?w=600&h=450&fit=crop&q=70&auto=format" alt="Чай с облепихой" loading="lazy"><p><em>Сезонное</em><br>Чай с облепихой, 240 ₽</p></article><article class="tile"><img src="https://images.unsplash.com/photo-1766350731223-79313d2e68e5?w=600&h=450&fit=crop&q=70&auto=format" alt="Синнабон" loading="lazy"><p><em>К кофе</em><br>Синнабон, 230 ₽</p></article></div><div class="promo"><h3>Зимнее настроение</h3><p>Согрейтесь чаем с облепихой и свежим синнабоном.</p><a href="#menu">Открыть меню →</a></div></section><section id="menu"><h2>Меню</h2><h3>Кофе</h3><div class="grid"><article class="card"><img src="https://images.unsplash.com/photo-1579265898841-79c7890d69cf?w=600&h=450&fit=crop&q=70&auto=format" alt="Эспрессо" loading="lazy"><h4>Эспрессо</h4><p>Плотный и насыщенный</p><b>150 ₽</b></article><article class="card"><img src="https://images.unsplash.com/photo-1593443320739-77f74939d0da?w=600&h=450&fit=crop&q=70&auto=format" alt="Американо" loading="lazy"><h4>Американо</h4><p>Мягкий чёрный кофе</p><b>180 ₽</b></article><article class="card"><img src="https://images.unsplash.com/photo-1673568438355-6136a2034d4b?w=600&h=450&fit=crop&q=70&auto=format" alt="Капучино" loading="lazy"><h4>Капучино</h4><p>С нежной молочной пенкой</p><b>230 ₽</b></article><article class="card more"><img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=600&h=450&fit=crop&q=70&auto=format" alt="Латте" loading="lazy"><h4>Латте</h4><p>Много молока и мягкий вкус</p><b>250 ₽</b></article><article class="card more"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=450&fit=crop&q=70&auto=format" alt="Флэт уайт" loading="lazy"><h4>Флэт уайт</h4><p>Двойной эспрессо и молоко</p><b>260 ₽</b></article><article class="card more"><img src="https://images.unsplash.com/photo-1650097364104-eef0e54af0da?w=600&h=450&fit=crop&q=70&auto=format" alt="Раф ванильный" loading="lazy"><h4>Раф ванильный</h4><p>Сливочный, с ванилью</p><b>290 ₽</b></article></div><h3>Не кофе</h3><div class="grid"><article class="card"><img src="https://images.unsplash.com/photo-1749280447307-31a68eb38673?w=600&h=450&fit=crop&q=70&auto=format" alt="Матча латте" loading="lazy"><h4>Матча латте</h4><p>Японский чай и молоко</p><b>280 ₽</b></article><article class="card"><img src="https://images.unsplash.com/photo-1542108899561-eb215cf20d9f?w=600&h=450&fit=crop&q=70&auto=format" alt="Какао" loading="lazy"><h4>Какао</h4><p>С маршмеллоу</p><b>220 ₽</b></article><article class="card"><img src="https://images.unsplash.com/photo-1498604636225-6b87a314baa0?w=600&h=450&fit=crop&q=70&auto=format" alt="Чай с облепихой" loading="lazy"><h4>Чай с облепихой</h4><p>Яркий и согревающий</p><b>240 ₽</b></article></div><h3>Десерты</h3><div class="grid"><article class="card"><img src="https://images.unsplash.com/photo-1691480162735-9b91238080f6?w=600&h=450&fit=crop&q=70&auto=format" alt="Круассан классический" loading="lazy"><h4>Круассан классический</h4><p>Слоёный и хрустящий</p><b>190 ₽</b></article><article class="card"><img src="https://images.unsplash.com/photo-1766350731223-79313d2e68e5?w=600&h=450&fit=crop&q=70&auto=format" alt="Синнабон" loading="lazy"><h4>Синнабон</h4><p>Корица и сливочный крем</p><b>230 ₽</b></article><article class="card"><img src="https://images.unsplash.com/photo-1730988479310-cddfd20d564c?w=600&h=450&fit=crop&q=70&auto=format" alt="Чизкейк" loading="lazy"><h4>Чизкейк</h4><p>Нежный, с ягодами</p><b>280 ₽</b></article><article class="card more"><img src="https://images.unsplash.com/photo-1717768024023-73768e73f630?w=600&h=450&fit=crop&q=70&auto=format" alt="Брауни" loading="lazy"><h4>Брауни</h4><p>Шоколадный и влажный</p><b>210 ₽</b></article></div><button class="btn dark" id="all">Смотреть всё меню</button></section>
+<section class="fade"><h2>Уют начинается с деталей</h2><div class="gal"><figure><img src="https://images.unsplash.com/photo-1521917441209-e886f0404a7b?w=500&h=600&fit=crop&q=70&auto=format" alt="Наш зал" loading="lazy"><figcaption>Наш зал</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1691480162735-9b91238080f6?w=500&h=420&fit=crop&q=70&auto=format" alt="Свежая выпечка" loading="lazy"><figcaption>Свежая выпечка</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&h=600&fit=crop&q=70&auto=format" alt="За стойкой" loading="lazy"><figcaption>За стойкой</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1766350731223-79313d2e68e5?w=500&h=420&fit=crop&q=70&auto=format" alt="Из духовки" loading="lazy"><figcaption>Из духовки</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=500&h=600&fit=crop&q=70&auto=format" alt="Латте-арт" loading="lazy"><figcaption>Латте-арт</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1717768024023-73768e73f630?w=500&h=420&fit=crop&q=70&auto=format" alt="Сладкая пауза" loading="lazy"><figcaption>Сладкая пауза</figcaption></figure></div></section>
+<section class="fade"><h2>Наши преимущества</h2><div class="bento"><div class="card"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(40 12 12)"/><path d="M17 6c-7 2-3 10-10 12"/></svg></i><h4>Кофе из отборных зёрен</h4></div><div class="card"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c0-7 4-11 9-11s9 4 9 11c-3-3-5-3-5-2-3 2-5 2-8 0 0-1-2-1-5 2zM9 8l-1 8M15 8l1 8"/></svg></i><h4>Выпечка каждый день</h4></div><div class="card"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 3 3 6 0 7-3-1-3-4 0-7zM8 13h8v8H8zM5 21h14"/></svg></i><h4>Атмосфера, в которую хочется возвращаться</h4></div><div class="card"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"/></svg></i><h4>Забота в каждой чашке</h4></div></div></section>
+<section class="fade"><details class="rev"><summary>Тёплые слова наших гостей</summary><div class="grid"><blockquote class="card"><p>«Захожу перед работой за капучино. Бариста уже помнит мой заказ.»</p><b>Марина</b></blockquote><blockquote class="card"><p>«Тихо, тепло и отличные синнабоны. Идеально для встречи с друзьями.»</p><b>Илья</b></blockquote><blockquote class="card"><p>«Провела здесь полдня с ноутбуком и совсем не хотела уходить.»</p><b>Соня</b></blockquote></div><p><small>Отзывы демонстрационные.</small></p></details></section>
+<section class="fade" id="contacts"><h2>Заглядывай в гости</h2><p>ул. Тихая, 12<br>Ежедневно с 08:00 до 22:00<br>+7 (900) 000-00-00</p><div class="map" role="img" aria-label="Карта-заглушка">📍</div><button class="btn dark" id="route">Построить маршрут</button><p id="msg" aria-live="polite"></p></section>
+<footer><h3>Тёплый угол</h3><p>С любовью к кофе и людям</p><p><a href="#">Telegram</a><a href="#">ВКонтакте</a></p><p><small>© 2026. Демо-сайт, данные выдуманы. Фото: Unsplash. Сделал Александр, @saitbystro</small></p></footer>
+<script>
+document.getElementById('all').onclick=e=>{const on=document.getElementById('menu').classList.toggle('all');e.target.textContent=on?'Свернуть меню':'Смотреть всё меню'};
+document.getElementById('route').onclick=()=>document.getElementById('msg').textContent='Это демо: на настоящем сайте здесь откроется маршрут.';
+const f=document.querySelectorAll('.fade');
+if('IntersectionObserver' in window){const o=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add('in')));f.forEach(x=>o.observe(x))}else f.forEach(x=>x.classList.add('in'));
+</script><script>
+const grids=[...document.querySelectorAll('#menu .grid')];
+const bar=document.createElement('div');bar.className='tabs';
+const show=i=>{grids.forEach((g,k)=>g.hidden=k!==i);[...bar.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+document.querySelectorAll('#menu h3').forEach((h,i)=>{const b=document.createElement('button');b.textContent=h.textContent;b.onclick=()=>show(i);bar.append(b)});
+document.querySelector('#menu h2').after(bar);show(0);
+document.querySelectorAll('#menu .card').forEach(c=>{c.tabIndex=0;c.onclick=()=>c.classList.toggle('open');c.onkeydown=e=>e.key==='Enter'&&c.click()});
+</script><script>
+const sheet=document.createElement('dialog');sheet.className='sheet';document.body.append(sheet);
+sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
+const info={'Эспрессо':'Эспрессо, 30 мл.','Американо':'Эспрессо и горячая вода.','Капучино':'Эспрессо, молоко, молочная пенка.','Латте':'Эспрессо и много молока.','Флэт уайт':'Двойной эспрессо и молоко.','Раф ванильный':'Эспрессо, сливки, ванильный сахар.','Матча латте':'Матча и молоко.','Какао':'Какао, молоко, маршмеллоу.','Чай с облепихой':'Чай, облепиха, мёд.','Круассан классический':'Мука, сливочное масло, молоко, яйцо, дрожжи.','Синнабон':'Сдобное тесто, корица, сливочный крем.','Чизкейк':'Сливочный сыр, яйца, сахар, печенье, ягоды.','Брауни':'Шоколад, сливочное масло, яйца, сахар, мука.'};
+const get=(c,q)=>c.querySelector(q);
+function openSheet(c){const n=get(c,'h4').textContent,i=get(c,'img');sheet.innerHTML=`<img src="${i.src}" alt="${n}"><h3>${n}</h3><p>Состав: ${info[n]}</p><strong>${get(c,'b').textContent}</strong><button>Закрыть</button>`;get(sheet,'button').onclick=()=>sheet.close();sheet.showModal()}
+const cards=[...document.querySelectorAll('#menu .card')];
+cards.forEach(c=>c.onclick=()=>openSheet(c));
+const top1=cards.find(c=>get(c,'h4').textContent==='Раф ванильный');
+const hit=document.createElement('button');hit.className='hit';
+hit.innerHTML=`<img src="${get(top1,'img').src}" alt=""><span><small>Хит недели</small>Раф ванильный, ${get(top1,'b').textContent}</span>`;
+hit.onclick=()=>openSheet(top1);document.querySelector('#menu .tabs').before(hit);
+</script></body></html>

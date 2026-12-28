@@ -729,7 +729,7 @@ noscript .rv{opacity:1;transform:none}
   function sendLead(data){
     function post(url){
       return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){return r.json().catch(function(){return {ok:r.ok};});})
+        .then(function(r){return r.json().catch(function(){return {ok:false};});})
         .then(function(res){
           if(res&&res.ok){ done(data.name); }
           else { throw new Error('fail'); }

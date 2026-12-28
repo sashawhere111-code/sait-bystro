@@ -735,8 +735,8 @@ noscript .rv{opacity:1;transform:none}
           else { throw new Error('fail'); }
         });
     }
-    post('/api/lead').catch(function(){
-      return post(LEAD_API);
+    post(LEAD_API).catch(function(){
+      return post('/api/lead');
     }).catch(function(){
       btn.disabled=false; btn.textContent='Отправить заявку';
       box.className='msg show err';

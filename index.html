@@ -723,18 +723,25 @@ noscript .rv{opacity:1;transform:none}
   });
 
   //<<SENDLEAD
+  // Свой сервис заявок живёт только на основном адресе, поэтому
+  // на GitHub Pages и Firebase форма стучится именно туда.
+  var LEAD_API='https://uad4de7398f.lapa.ws/api/lead';
   function sendLead(data){
-    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){return r.json().catch(function(){return {ok:r.ok};});})
-      .then(function(res){
-        if(res&&res.ok){ done(data.name); }
-        else { throw new Error('fail'); }
-      })
-      .catch(function(){
-        btn.disabled=false; btn.textContent='Отправить заявку';
-        box.className='msg show err';
-        box.textContent='Не получилось отправить. Напишите напрямую в Telegram @saitbystro или на sashawhere111@gmail.com — отвечу сразу.';
-      });
+    function post(url){
+      return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().catch(function(){return {ok:r.ok};});})
+        .then(function(res){
+          if(res&&res.ok){ done(data.name); }
+          else { throw new Error('fail'); }
+        });
+    }
+    post('/api/lead').catch(function(){
+      return post(LEAD_API);
+    }).catch(function(){
+      btn.disabled=false; btn.textContent='Отправить заявку';
+      box.className='msg show err';
+      box.textContent='Не получилось отправить. Напишите напрямую в Telegram @saitbystro или на sashawhere111@gmail.com — отвечу сразу.';
+    });
   }
   //SENDLEAD>>
 
